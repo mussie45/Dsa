@@ -1,0 +1,20 @@
+﻿class Solution(object):
+    def minEatingSpeed(self, piles, h):
+        """
+        :type piles: List[int]
+        :type h: int
+        :rtype: int
+        """
+        left, right = 1, max(piles)
+        res = 0
+        while left <= right:
+            mid = left + (right - left) // 2
+            count = 0
+            for i in piles:
+                count += (i + mid - 1) // mid
+            if count <= h:
+                res = mid
+                right = mid - 1
+            else:
+                left = mid + 1
+        return res
